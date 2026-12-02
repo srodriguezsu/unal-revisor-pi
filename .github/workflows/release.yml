@@ -15,11 +15,11 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            asset: RevisionPI-windows-x64.zip
+            asset: RevisorPI-windows-x64.zip
           - os: macos-latest
-            asset: RevisionPI-macos-arm64.zip
+            asset: RevisorPI-macos-arm64.zip
           - os: ubuntu-22.04
-            asset: RevisionPI-linux-x64.tar.gz
+            asset: RevisorPI-linux-x64.tar.gz
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -33,21 +33,21 @@ jobs:
 
       - name: Compilar ejecutable
         run: >
-          uv run pyinstaller --noconfirm --onefile --windowed --name RevisionPI
-          --exclude-module tkinter --add-data "pi_lida/fonts:pi_lida/fonts" run_app.py
+          uv run pyinstaller --noconfirm --onefile --windowed --name RevisorPI
+          --exclude-module tkinter --add-data "revisor_pi/fonts:revisor_pi/fonts" run_app.py
 
       - name: Empaquetar (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
-        run: Compress-Archive -Path dist/RevisionPI.exe -DestinationPath ${{ matrix.asset }}
+        run: Compress-Archive -Path dist/RevisorPI.exe -DestinationPath ${{ matrix.asset }}
 
       - name: Empaquetar (macOS)
         if: runner.os == 'macOS'
-        run: cd dist && ditto -c -k --keepParent RevisionPI.app ../${{ matrix.asset }}
+        run: cd dist && ditto -c -k --keepParent RevisorPI.app ../${{ matrix.asset }}
 
       - name: Empaquetar (Linux)
         if: runner.os == 'Linux'
-        run: tar -czf ${{ matrix.asset }} -C dist RevisionPI
+        run: tar -czf ${{ matrix.asset }} -C dist RevisorPI
 
       - uses: actions/upload-artifact@v4
         with:
@@ -65,15 +65,15 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
-          name: Revisión PI ${{ github.ref_name }}
+          name: Revisor PI ${{ github.ref_name }}
           files: assets/*
           body: |
             Aplicación de escritorio para revisar si los proyectos de Hermes marcan correctamente la propiedad intelectual.
 
             **Descargas**
-            - **Windows**: `RevisionPI-windows-x64.zip` → descomprimir y abrir `RevisionPI.exe`.
+            - **Windows**: `RevisorPI-windows-x64.zip` → descomprimir y abrir `RevisorPI.exe`.
               Si Windows SmartScreen avisa, clic en *Más información → Ejecutar de todas formas*.
-            - **macOS (Apple Silicon)**: `RevisionPI-macos-arm64.zip` → descomprimir; la primera vez, clic derecho sobre la app → *Abrir* (no está firmada).
-            - **Linux**: `RevisionPI-linux-x64.tar.gz` → descomprimir y ejecutar `./RevisionPI`.
+            - **macOS (Apple Silicon)**: `RevisorPI-macos-arm64.zip` → descomprimir; la primera vez, clic derecho sobre la app → *Abrir* (no está firmada).
+            - **Linux**: `RevisorPI-linux-x64.tar.gz` → descomprimir y ejecutar `./RevisorPI`.
 
             **Uso**: abrir la carpeta con los PDF de Hermes, marcar cada proyecto como bien o mal marcado, y exportar a Excel. Las revisiones se guardan en `revision_pi.json` junto a los PDF.

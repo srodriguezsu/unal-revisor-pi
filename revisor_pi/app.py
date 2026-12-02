@@ -112,7 +112,7 @@ QToolTip {{ background: {NAVY}; color: white; border: none; padding: 6px 8px; }}
 
 def recurso(rel: str) -> Path:
     base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
-    return base / "pi_lida" / rel
+    return base / "revisor_pi" / rel
 
 
 def cargar_fuentes():
@@ -467,10 +467,10 @@ class Ventana(QMainWindow):
 
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Revisión de Propiedad Intelectual · UNAL")
+        self.setWindowTitle("Revisor PI · Universidad Nacional de Colombia")
         self.resize(1360, 860)
         self.setAcceptDrops(True)
-        self.settings = QSettings("PIMRE", "pi-lida")
+        self.settings = QSettings("UNAL", "revisor-pi")
         self.carpeta: Path | None = None
         self.proyectos: list[Proyecto] = []
         self.por_archivo: dict[str, Proyecto] = {}
@@ -518,7 +518,7 @@ class Ventana(QMainWindow):
         lay.setSpacing(6)
         tl = QVBoxLayout()
         tl.setSpacing(0)
-        tl.addWidget(label("Revisión de Propiedad Intelectual", "appTitle"))
+        tl.addWidget(label("Revisor PI", "appTitle"))
         self.lbl_carpeta = label("Ninguna carpeta abierta", "headerSub")
         tl.addWidget(self.lbl_carpeta)
         lay.addLayout(tl)

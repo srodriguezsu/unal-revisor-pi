@@ -1,5 +1,5 @@
 [project]
-name = "pi-lida"
+name = "unal-revisor-pi"
 version = "1.0.0"
 description = "Revisión de propiedad intelectual en reportes de proyectos Hermes (UNAL)"
 requires-python = ">=3.12"
