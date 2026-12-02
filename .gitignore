@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Datos reales (contienen información personal): nunca subir
+data/
+*.pdf
+revision_pi.json
+*.xlsx
+
+# Configuración local y artefactos
+reglas_pi.json
+*.spec
+Ancizar_Sans.zip
